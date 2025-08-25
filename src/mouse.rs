@@ -7,14 +7,26 @@ use crate::device::Device;
 
 #[repr(u8)]
 #[derive(Copy, Clone)]
+/// Represents mouse button states and combinations.
+///
+/// This enum defines individual mouse buttons and their combinations,
+/// with values that can be used as bitmasks for mouse operations.
 pub enum MouseButton {
+    /// Left mouse button.
     Left = 1,
+    /// Right mouse button.
     Right = 2,
+    /// Middle mouse button (wheel click).
     Middle = 4,
+    /// Left and right mouse buttons pressed simultaneously.
     LeftRight = 3,
+    /// Left and middle mouse buttons pressed simultaneously.
     LeftMiddle = 5,
+    /// Right and middle mouse buttons pressed simultaneously.
     RightMiddle = 6,
+    /// All mouse buttons pressed simultaneously.
     All = 7,
+    /// No mouse buttons pressed (release state).
     Release = 0,
 }
 

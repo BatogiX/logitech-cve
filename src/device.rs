@@ -140,6 +140,10 @@ impl Device {
     /// * `y` - Vertical movement delta in pixels. Positive values move down, negative values move up
     /// * `wheel` - Mouse wheel scroll delta. Positive values scroll up, negative values scroll down
     ///
+    /// # Warning
+    /// The value `-128` for `x`, `y` or `wheel` is treated as `0`.
+    /// To avoid unexpected behavior, use `-127` instead.
+    ///
     /// # Returns
     /// `true` if the IOCTL call was successful, `false` otherwise.
     #[expect(
@@ -264,6 +268,7 @@ impl Device {
             RtlInitUnicodeString(&raw mut name, device_name);
         };
         InitializeObjectAttributes(&mut attr, &raw const name, 0, ptr::null_mut(), ptr::null());
+
         // SAFETY: NtCreateFile requires properly initialized pointers and structures as per API contract.
         unsafe {
             NtCreateFile(
@@ -306,7 +311,7 @@ mod tests {
         let mut device = Device {
             filehandle: HANDLE::default(),
         };
-        
+
         assert!(device.open());
         device.close();
         assert!(device.filehandle.is_null());
