@@ -233,17 +233,13 @@ impl Device {
     /// # Returns
     /// `true` if a device was successfully opened, `false` otherwise.
     fn open(&mut self) -> bool {
-        let buffers: [Vec<u16>; 2] = [
-            "\\??\\ROOT#SYSTEM#0001#{1abc05c0-c378-41b9-9cef-df1aba82b015}\0"
-                .encode_utf16()
-                .collect(),
-            "\\??\\ROOT#SYSTEM#0002#{1abc05c0-c378-41b9-9cef-df1aba82b015}\0"
-                .encode_utf16()
-                .collect(),
+        let buffers: [*const u16; 2] = [
+            windows_sys::w!("\\??\\ROOT#SYSTEM#0001#{1abc05c0-c378-41b9-9cef-df1aba82b015}\0"),
+            windows_sys::w!("\\??\\ROOT#SYSTEM#0002#{1abc05c0-c378-41b9-9cef-df1aba82b015}\0"),
         ];
 
         for buffer in buffers {
-            if self.device_initialize(buffer.as_ptr()) == STATUS_SUCCESS {
+            if self.device_initialize(buffer) == STATUS_SUCCESS {
                 return true;
             }
         }
