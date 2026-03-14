@@ -261,7 +261,8 @@ impl From<Key> for u8 {
 
 impl TryFrom<char> for Key {
     type Error = String;
-
+    
+    #[inline]
     fn try_from(c: char) -> Result<Self, Self::Error> {
         match c.to_ascii_uppercase() {
             'A' => Ok(Self::A),
@@ -330,6 +331,7 @@ pub struct Keyboard<'a> {
 impl<'a> Keyboard<'a> {
     /// Creates a new [`Keyboard`].
     #[must_use]
+    #[inline]
     pub const fn new(device: &'a Device) -> Self {
         Self { device }
     }
@@ -376,6 +378,7 @@ impl<'a> Keyboard<'a> {
     ///
     /// * `button` - The `Key` to press and release.
     /// * `millis` - The duration in milliseconds to hold the button down before releasing it.
+    #[inline]
     pub fn press_and_release(&self, button: Key, millis: u64) {
         self.device.call_keyboard(
             button,
@@ -425,6 +428,7 @@ impl<'a> Keyboard<'a> {
     ///
     /// This function will return an error if a character in the input string
     /// cannot be converted into a valid `Key` enum variant.
+    #[inline]
     pub fn type_string(&self, string: &str, millis: u64) -> Result<(), String> {
         for c in string.chars() {
             let key = Key::try_from(c)?;

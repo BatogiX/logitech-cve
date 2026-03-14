@@ -1,14 +1,16 @@
-//! # Logitech CVE library.
-//! `logitech-cve` provides modules `device`, `keyboard` and `mouse`.
-
 #![deny(
+    clippy::all,
     clippy::pedantic,
-    clippy::cargo,
     clippy::nursery,
+    clippy::cargo,
     missing_docs,
     rustdoc::missing_crate_level_docs,
-    unused_imports
+    unused_imports,
+    clippy::missing_inline_in_public_items
 )]
+
+//! # Logitech CVE library.
+//! `logitech-cve` provides modules `device`, `keyboard` and `mouse`.
 
 /// Core functionality.
 pub mod device;
